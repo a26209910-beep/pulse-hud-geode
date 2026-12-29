@@ -34,7 +34,7 @@ namespace {
         if (id > 0) {
             return fmt::format("id:{}", id);
         }
-        return fmt::format("local:{}:{}", std::string(level->m_levelName), level->m_levelLength.value());
+        return fmt::format("local:{}:{}", std::string(level->m_levelName), level->m_levelLength);
     }
 
     LevelSession& getSession(GJGameLevel* level) {
@@ -346,8 +346,8 @@ class $modify(PulsePlayLayer, PlayLayer) {
         bool m_countedInitialAttempt = false;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) {
             return false;
         }
 
